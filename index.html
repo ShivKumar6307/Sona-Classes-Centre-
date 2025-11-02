@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Sona Classes – फीस रसीद</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+</head>
+<body>
+  <h2>🎓 Sona Classes Center</h2>
+
+  <div id="loginSection">
+    <h3>एडमिन लॉगिन</h3>
+    <input type="password" id="adminPass" placeholder="पासवर्ड डालें">
+    <button onclick="login()">लॉगिन</button>
+  </div>
+
+  <div id="mainSection" style="display:none;">
+    <h3>फीस रसीद बनाएँ</h3>
+    <input id="sName" placeholder="स्टूडेंट का नाम"><br>
+    <input id="sClass" placeholder="कक्षा"><br>
+
+    <!-- नया: लोगो अपलोड और फील्ड -->
+    <label style="font-size:14px; color:#333;">अपना Logo अपलोड करें (छोटा PNG/JPG):</label><br>
+    <input id="logoInput" type="file" accept="image/*"><button onclick="removeLogo()" style="display:inline-block;margin-left:6px;">लोगो हटाएं</button><br>
+
+    <input id="sSubject" placeholder="विषय (Subject)"><br>
+    <input id="sMonth" placeholder="माह (Month)"><br>
+    <input id="sMobile" placeholder="मोबाइल नंबर"><br>
+    <input id="totalFee" type="number" placeholder="कुल फीस ₹"><br>
+    <input id="paidFee" type="number" placeholder="भरी गई फीस ₹"><br>
+    <input id="dueDate" type="date"><br><br>
+
+    <button onclick="saveData()">सेव करें</button>
+    <button onclick="viewRecords()">रिकॉर्ड देखें</button>
+    <button onclick="downloadReceipt()">📥 रसीद देखें / PDF बनाएं</button>
+  </div>
+
+  <div id="recordsSection" style="display:none;">
+    <h3>सभी रिकॉर्ड</h3>
+    <div id="records"></div>
+    <button onclick="backToForm()">वापस जाएँ</button>
+  </div>
+
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
